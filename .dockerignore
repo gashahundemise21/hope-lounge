@@ -1,0 +1,19 @@
+# Ignore local environment files
+.env
+**/ .env
+venv/
+**/venv/
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+__pycache__/
+**/*.pyc
+media/
+staticfiles/
+security.log
+.git
+.github
+.gemini

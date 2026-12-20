@@ -1,0 +1,29 @@
+# Core
+Django==6.1.4
+djangorestframework==3.18.3
+django-cors-headers==4.9.0
+django-filter==26.2
+django-csp==4.0
+drf-spectacular==0.30.0
+
+# Auth (password login + optional Keycloak OIDC)
+argon2-cffi==25.1.0
+mozilla-django-oidc==5.0.2
+PyJWT==2.10.1
+cryptography==46.0.3
+requests==2.32.5
+
+# Runtime / deployment
+python-dotenv==1.2.1
+dj-database-url==2.3.0
+psycopg2-binary==2.9.11
+gunicorn==23.0.0
+whitenoise==6.8.2
+
+# Media
+pillow==12.1.0
+cloudinary==1.41.0
+django-cloudinary-storage==0.3.0
+
+# Optional event streaming (orders are published to Kafka when a broker is configured)
+confluent-kafka==2.13.0

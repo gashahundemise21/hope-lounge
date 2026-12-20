@@ -1,0 +1,30 @@
+# Render Blueprint for the Django API (free plan).
+# The React frontend is deployed separately on Vercel and proxies /api here.
+services:
+  - type: web
+    name: hope-lounge-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: sh start.sh
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEMO_MODE
+        value: "True"
+      # Neon Postgres connection string (postgresql://...?sslmode=require)
+      - key: DATABASE_URL
+        sync: false
+      # Public URL of the Vercel frontend, e.g. https://hope-lounge.vercel.app
+      - key: FRONTEND_URL
+        sync: false
+      # Optional: your own superuser for /admin/
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

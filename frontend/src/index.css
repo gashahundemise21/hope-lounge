@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+    --color-brand: #E89315;
+    --color-brand-light: #FDF4E7;
+    --color-gold: #D4AF37;
+    --color-gold-light: #F9E79F;
+    --color-gold-dark: #996515;
+    --color-dark-bg: #FAFAFB;
+    --color-surface: #FFFFFF;
+
+    --shadow-glass: 0 20px 50px rgba(0, 0, 0, 0.05);
+    --shadow-glass-hover: 0 40px 80px rgba(0, 0, 0, 0.08);
+}
+
+@layer base {
+    body {
+        @apply bg-dark-bg text-gray-900 antialiased selection:bg-brand selection:text-white min-h-screen overflow-x-hidden transition-colors duration-1000;
+        font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+        background-image:
+            radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, rgba(108, 99, 255, 0.03) 0px, transparent 50%);
+    }
+
+    /* Subtle Noir Noise (Light Edition) */
+    body::before {
+        content: "";
+        @apply fixed inset-0 z-[1000] pointer-events-none opacity-[0.02] mix-blend-multiply;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-heading {
+        font-family: 'Outfit', 'Noto Sans Ethiopic', sans-serif;
+        @apply font-black tracking-tighter text-gray-900;
+    }
+}
+
+@layer components {
+    .glass-card {
+        @apply bg-white/70 backdrop-blur-3xl border border-black/[0.03] shadow-glass transition-all duration-700 relative overflow-hidden;
+    }
+
+    .glass-card::after {
+        content: "";
+        @apply absolute inset-0 bg-gradient-to-br from-black/[0.01] to-transparent opacity-0 transition-opacity duration-700 pointer-events-none;
+    }
+
+    .glass-card:hover::after {
+        @apply opacity-100;
+    }
+
+    .glass-card-hover {
+        @apply hover:bg-white/90 hover:border-black/[0.06] shadow-glass-hover hover:-translate-y-3;
+    }
+
+    .glass-nav {
+        @apply bg-white/60 backdrop-blur-3xl border-b border-black/[0.03] sticky top-0 z-[100];
+    }
+
+    .glass-bottom-bar {
+        @apply bg-white/80 backdrop-blur-3xl border-t border-black/[0.03] fixed bottom-0 left-0 right-0 z-[60];
+    }
+
+    .premium-gradient {
+        @apply bg-gradient-to-br from-[#FFFFFF] via-[#FBFBFD] to-[#F2F2F7];
+    }
+
+    .gold-gradient {
+        @apply bg-gradient-to-br from-gold-light via-gold to-gold-dark;
+    }
+
+    .text-gradient-gold {
+        @apply bg-gradient-to-br from-gold-dark via-gold to-gold-light bg-clip-text text-transparent;
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .input-premium {
+        @apply bg-black/[0.02] border border-black/[0.05] rounded-3xl py-5 px-8 text-black focus:outline-none focus:border-gold/30 focus:bg-black/[0.04] transition-all duration-700 placeholder:text-black/30 tracking-wide font-medium shadow-sm;
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    /* Branded Scrollbar */
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #E89315 #f3f4f6;
+    }
+
+    *::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: #f3f4f6;
+        border-radius: 10px;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background: #E89315;
+        border-radius: 10px;
+        border: 2px solid #f3f4f6;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background: #D88200;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+}

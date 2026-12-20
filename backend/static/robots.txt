@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /secret-dashboard/
+Disallow: /api/core/
+Disallow: /media/
+
+Sitemap: /sitemap.xml
