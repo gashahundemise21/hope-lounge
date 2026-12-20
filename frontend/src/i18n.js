@@ -245,6 +245,20 @@ const resources = {
                 }
             },
             "home": {
+                "hero_title": "Coffee, food & carambole.",
+                "hero_subtitle": "Scan, choose and order from your table at Hope Lounge. No app, no waiting for the bill.",
+                "cta_menu": "Browse the menu",
+                "cta_carambole": "Book a carambole table",
+                "fact_hours": "Open daily",
+                "fact_qr": "Order at your table",
+                "fact_qr_text": "Scan the table QR",
+                "fact_lang": "3 languages",
+                "no_desc": "No description available.",
+                "add_to_cart": "Add to cart",
+                "view": "View",
+                "added_to_cart": "{{name}} added to cart",
+                "demo_badge": "Portfolio demo · orders go to the demo dashboard, not the café",
+                "manager_dashboard": "Manager dashboard →",
                 "artisan": "Artisan",
                 "brews": "Brews",
                 "search_placeholder": "Find your perfect brew...",
@@ -255,7 +269,47 @@ const resources = {
                 "loading": "Loading...",
                 "no_items": "No items in this category yet."
             },
+            "order": {
+                "not_found": "Order not found",
+                "heading": "Order #{{number}} · Table {{table}}",
+                "step_pending": "Received",
+                "hint_pending": "The café has your order.",
+                "step_confirmed": "Preparing",
+                "hint_confirmed": "The kitchen is on it.",
+                "step_ready": "Ready",
+                "hint_ready": "Your order is on its way to your table.",
+                "step_completed": "Served",
+                "hint_completed": "Enjoy! Thank you for visiting.",
+                "cancelled": "Order cancelled",
+                "cancelled_hint": "Please speak to a member of staff.",
+                "progress": "Order progress",
+                "total": "Total",
+                "payment": "Payment: {{method}}",
+                "paid": "Paid",
+                "auto_update": "This page updates automatically."
+            },
+            "wake": {
+                "title": "Waking up the server…",
+                "text": "This demo runs on free hosting that sleeps when idle. The first load can take up to 30 seconds."
+            },
             "cart": {
+                "table_required": "Please enter your table number.",
+                "order_error": "We could not place your order. Please try again.",
+                "back_to_menu": "Back to menu",
+                "your_order": "Your order",
+                "table_label": "Table number",
+                "table_example": "e.g. 7",
+                "payment_label": "Payment",
+                "each": "{{price}} each",
+                "pay_counter": "Pay at counter",
+                "pay_counter_hint": "Cash or card when you leave",
+                "pay_phone_hint": "Pay now on your phone",
+                "total_items_one": "Total · {{count}} item",
+                "total_items_other": "Total · {{count}} items",
+                "max_items": "Maximum of {{max}} items per order.",
+                "demo_note": "Demo: your order appears on the demo manager dashboard (Live orders), not in a real café. Online payment is switched off, so phone payments fall back to paying at the counter.",
+                "placing": "Placing order…",
+                "place_order": "Place order · {{total}}",
                 "title": "Orders",
                 "subtitle": "Refine your selection",
                 "empty_title": "Your bag is empty",
@@ -627,6 +681,20 @@ const resources = {
                 }
             },
             "home": {
+                "hero_title": "Buna, nyaata fi karambullaa.",
+                "hero_subtitle": "Hope Lounge keessatti minjaala keessan irraa iskaan godhaa, filadhaa, ajajaa. App hin barbaachisu, herrega eeggachuunis hin jiru.",
+                "cta_menu": "Meenuu ilaali",
+                "cta_carambole": "Minjaala karambullaa qabadhu",
+                "fact_hours": "Guyyaa guyyaan banaadha",
+                "fact_qr": "Minjaala keessan irraa ajajaa",
+                "fact_qr_text": "QR minjaalaa iskaan godhaa",
+                "fact_lang": "Afaan 3",
+                "no_desc": "Ibsi hin jiru.",
+                "add_to_cart": "Kaartiitti dabali",
+                "view": "Ilaali",
+                "added_to_cart": "{{name}} kaartiitti dabalameera",
+                "demo_badge": "Agarsiisa poortfooliyoo · ajajni gara daashboordii agarsiisaa deema, kaafee dhugaa hin ga'u",
+                "manager_dashboard": "Daashboordii bulchaa →",
                 "artisan": "Artiisaanii",
                 "brews": "Dhugaatii",
                 "search_placeholder": "Dhugaatii kee barbaadi...",
@@ -637,7 +705,48 @@ const resources = {
                 "loading": "Barbaadaa jira...",
                 "no_items": "Ramaddii kana jala wanti galmaa'e hin jiru."
             },
+            "order": {
+                "not_found": "Ajajni hin argamne",
+                "heading": "Ajaja #{{number}} · Minjaala {{table}}",
+                "step_pending": "Fudhatameera",
+                "hint_pending": "Kaafeen ajaja keessan fudhateera.",
+                "step_confirmed": "Qophaa'aa jira",
+                "hint_confirmed": "Nyaanni keessan qophaa'aa jira.",
+                "step_ready": "Qophaa'eera",
+                "hint_ready": "Ajajni keessan gara minjaala keessaniitti dhufaa jira.",
+                "step_completed": "Dhiyaateera",
+                "hint_completed": "Nyaata gaarii! Nu daawwattanii galatoomaa.",
+                "cancelled": "Ajajni haqameera",
+                "cancelled_hint": "Maaloo hojjetaa keenya tokko dubbisaa.",
+                "progress": "Adeemsa ajajaa",
+                "total": "Walumaagala",
+                "payment": "Kaffaltii: {{method}}",
+                "paid": "Kaffalameera",
+                "auto_update": "Fuulli kun ofumaan haaromfama."
+            },
+            "wake": {
+                "title": "Sarvarri dammaqaa jira…",
+                "text": "Agarsiisni kun hostingii bilisaa yeroo hojii hin qabne rafu irra jira. Banamni jalqabaa hanga sekondii 30 fudhachuu danda'a."
+            },
             "cart": {
+                "table_required": "Maaloo lakkoofsa minjaala keessanii galchaa.",
+                "order_error": "Ajaja keessan galmeessuu hin dandeenye. Maaloo irra deebi'aa yaalaa.",
+                "back_to_menu": "Gara meenuutti deebi'i",
+                "your_order": "Ajaja keessan",
+                "table_label": "Lakkoofsa minjaalaa",
+                "table_example": "fkn. 7",
+                "payment_label": "Kaffaltii",
+                "each": "Tokkoon {{price}}",
+                "pay_counter": "Kaawuntaraatti kaffalaa",
+                "pay_counter_hint": "Yeroo baatan, maallaqaan ykn kaardiin",
+                "pay_phone_hint": "Amma bilbila keessaniin kaffalaa",
+                "total_items": "Walumaagala · meeshaa {{count}}",
+                "total_items_one": "Walumaagala · meeshaa {{count}}",
+                "total_items_other": "Walumaagala · meeshaa {{count}}",
+                "max_items": "Ajaja tokko keessatti meeshaa {{max}} qofatu danda'ama.",
+                "demo_note": "Agarsiisa: ajajni keessan daashboordii bulchaa agarsiisaa (Live orders) irratti mul'ata, kaafee dhugaa hin ga'u. Kaffaltiin toora interneetii cufameera; kanaaf kaffaltiin bilbilaa kaawuntaraatti raawwatama.",
+                "placing": "Ajajni ergamaa jira…",
+                "place_order": "Ajajaa · {{total}}",
                 "title": "Ajaja kee",
                 "subtitle": "Filannoo kee sirreessi",
                 "empty_title": "Kaartitti kee duwwaadha",
@@ -1015,6 +1124,20 @@ const resources = {
                 }
             },
             "home": {
+                "hero_title": "ቡና፣ ምግብ እና ካራምቦል።",
+                "hero_subtitle": "በሆፕ ላውንጅ ከጠረጴዛዎ ሆነው ይቃኙ፣ ይምረጡ እና ይዘዙ። መተግበሪያ አያስፈልግም፣ ሂሳብ መጠበቅም የለም።",
+                "cta_menu": "ሜኑውን ይመልከቱ",
+                "cta_carambole": "የካራምቦል ጠረጴዛ ይያዙ",
+                "fact_hours": "በየቀኑ ክፍት ነው",
+                "fact_qr": "ከጠረጴዛዎ ይዘዙ",
+                "fact_qr_text": "የጠረጴዛውን QR ይቃኙ",
+                "fact_lang": "3 ቋንቋዎች",
+                "no_desc": "መግለጫ የለም።",
+                "add_to_cart": "ወደ ቅርጫት ጨምር",
+                "view": "ይመልከቱ",
+                "added_to_cart": "{{name}} ወደ ቅርጫት ተጨምሯል",
+                "demo_badge": "የፖርትፎሊዮ ማሳያ · ትዕዛዞች ወደ ማሳያ ዳሽቦርዱ ይሄዳሉ እንጂ ወደ ካፌው አይደርሱም",
+                "manager_dashboard": "የአስተዳዳሪ ዳሽቦርድ →",
                 "artisan": "አርቲሳን",
                 "brews": "መጠጦች",
                 "search_placeholder": "ፍጹም የሆነውን መጠጥዎን እዚህ ይፈልጉ...",
@@ -1025,7 +1148,48 @@ const resources = {
                 "loading": "በመጫን ላይ...",
                 "no_items": "በዚህ ምድብ ውስጥ እስካሁን ምንም ምግብ የለም።"
             },
+            "order": {
+                "not_found": "ትዕዛዙ አልተገኘም",
+                "heading": "ትዕዛዝ #{{number}} · ጠረጴዛ {{table}}",
+                "step_pending": "ደርሷል",
+                "hint_pending": "ካፌው ትዕዛዝዎን ተቀብሏል።",
+                "step_confirmed": "በዝግጅት ላይ",
+                "hint_confirmed": "ወጥ ቤቱ እያዘጋጀ ነው።",
+                "step_ready": "ዝግጁ",
+                "hint_ready": "ትዕዛዝዎ ወደ ጠረጴዛዎ እየመጣ ነው።",
+                "step_completed": "ቀርቧል",
+                "hint_completed": "መልካም ምግብ! ስለጎበኙን እናመሰግናለን።",
+                "cancelled": "ትዕዛዙ ተሰርዟል",
+                "cancelled_hint": "እባክዎ ሠራተኛ ያነጋግሩ።",
+                "progress": "የትዕዛዝ ሂደት",
+                "total": "ጠቅላላ",
+                "payment": "ክፍያ፡ {{method}}",
+                "paid": "ተከፍሏል",
+                "auto_update": "ይህ ገጽ በራሱ ይዘመናል።"
+            },
+            "wake": {
+                "title": "ሰርቨሩ እየተነሳ ነው…",
+                "text": "ይህ ማሳያ ስራ በሌለበት ጊዜ በሚተኛ ነጻ ሆስቲንግ ላይ ነው። የመጀመሪያው ጭነት እስከ 30 ሰከንድ ሊወስድ ይችላል።"
+            },
             "cart": {
+                "table_required": "እባክዎ የጠረጴዛ ቁጥርዎን ያስገቡ።",
+                "order_error": "ትዕዛዝዎን መቀበል አልቻልንም። እባክዎ እንደገና ይሞክሩ።",
+                "back_to_menu": "ወደ ሜኑ ተመለስ",
+                "your_order": "ትዕዛዝዎ",
+                "table_label": "የጠረጴዛ ቁጥር",
+                "table_example": "ለምሳሌ 7",
+                "payment_label": "ክፍያ",
+                "each": "አንዱ {{price}}",
+                "pay_counter": "ካውንተር ላይ ይክፈሉ",
+                "pay_counter_hint": "ሲወጡ በጥሬ ገንዘብ ወይም በካርድ",
+                "pay_phone_hint": "አሁኑኑ በስልክዎ ይክፈሉ",
+                "total_items": "ጠቅላላ · {{count}} እቃ",
+                "total_items_one": "ጠቅላላ · {{count}} እቃ",
+                "total_items_other": "ጠቅላላ · {{count}} እቃዎች",
+                "max_items": "በአንድ ትዕዛዝ እስከ {{max}} እቃ ብቻ ይፈቀዳል።",
+                "demo_note": "ማሳያ፡ ትዕዛዝዎ በማሳያው የአስተዳዳሪ ዳሽቦርድ (Live orders) ላይ ይታያል እንጂ ወደ እውነተኛ ካፌ አይሄድም። የኦንላይን ክፍያ ጠፍቷል፣ ስለዚህ የስልክ ክፍያዎች ካውንተር ላይ ይከፈላሉ።",
+                "placing": "ትዕዛዝ በመላክ ላይ…",
+                "place_order": "እዘዝ · {{total}}",
                 "title": "ትዕዛዞች",
                 "subtitle": "ምርጫዎን ያስተካክሉ",
                 "empty_title": "ቅርጫትዎ ባዶ ነው",
@@ -1237,11 +1401,33 @@ const resources = {
     }
 };
 
+// Remember the guest's language between visits (every language switcher goes through i18n).
+const LANGUAGE_KEY = 'hope_lounge_language';
+const SUPPORTED = Object.keys(resources);
+
+const savedLanguage = () => {
+    try {
+        const value = localStorage.getItem(LANGUAGE_KEY);
+        return SUPPORTED.includes(value) ? value : 'en';
+    } catch {
+        return 'en';
+    }
+};
+
+i18n.on('languageChanged', (lng) => {
+    try {
+        localStorage.setItem(LANGUAGE_KEY, lng);
+    } catch {
+        // Storage can be unavailable (private mode); the choice then lasts for this visit only.
+    }
+    if (typeof document !== 'undefined') document.documentElement.lang = lng;
+});
+
 i18n
     .use(initReactI18next)
     .init({
         resources,
-        lng: "en",
+        lng: savedLanguage(),
         fallbackLng: "en",
         interpolation: {
             escapeValue: false

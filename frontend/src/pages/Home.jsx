@@ -74,7 +74,7 @@ const Home = () => {
         // Remember the category so the cart can show matching artwork.
         const category = categories.find((c) => c.id === item.category);
         addToCart({ ...item, category_name: category?.name });
-        showNotification(`${getLocalizedValue(item, 'name')} added to cart`, 'success');
+        showNotification(t('home.added_to_cart', { name: getLocalizedValue(item, 'name') }), 'success');
     };
 
     const scrollToMenu = () => document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
@@ -91,34 +91,34 @@ const Home = () => {
                     <div>
                         {demoMode && (
                             <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-amber-200">
-                                Portfolio demo · orders go to the demo dashboard, not the café
+                                {t('home.demo_badge')}
                             </p>
                         )}
                         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight !text-white">
-                            {t('home.hero_title', { defaultValue: 'Coffee, food & carambole.' })}
+                            {t('home.hero_title')}
                         </h1>
                         <p className="mt-4 max-w-xl text-base sm:text-lg text-white/70">
-                            {t('home.hero_subtitle', { defaultValue: 'Scan, choose and order from your table at Hope Lounge. No app, no waiting for the bill.' })}
+                            {t('home.hero_subtitle')}
                         </p>
                         <div className="mt-7 flex flex-wrap gap-3">
                             <button type="button" onClick={scrollToMenu} className="rounded-full bg-[#E89315] px-6 py-3 text-sm font-black text-white shadow-lg shadow-[#E89315]/30 hover:bg-[#d68000] transition-colors">
-                                {t('home.cta_menu', { defaultValue: 'Browse the menu' })}
+                                {t('home.cta_menu')}
                             </button>
                             <Link to="/playground" className="rounded-full border border-white/25 px-6 py-3 text-sm font-black text-white hover:bg-white/10 transition-colors">
-                                {t('home.cta_carambole', { defaultValue: 'Book a carambole table' })}
+                                {t('home.cta_carambole')}
                             </Link>
                             {demoMode && (
                                 <Link to="/login" className="rounded-full px-4 py-3 text-sm font-bold text-amber-200 hover:text-white transition-colors">
-                                    Manager dashboard →
+                                    {t('home.manager_dashboard')}
                                 </Link>
                             )}
                         </div>
                     </div>
                     <ul className="grid grid-cols-3 gap-3 text-center lg:grid-cols-1 lg:text-left">
                         {[
-                            { icon: Clock, title: t('home.fact_hours', { defaultValue: 'Open daily' }), text: '08:00 – 21:00' },
-                            { icon: QrCode, title: t('home.fact_qr', { defaultValue: 'Order at your table' }), text: t('home.fact_qr_text', { defaultValue: 'Scan the table QR' }) },
-                            { icon: Languages, title: t('home.fact_lang', { defaultValue: '3 languages' }), text: 'English · Oromoo · አማርኛ' },
+                            { icon: Clock, title: t('home.fact_hours'), text: '08:00 – 21:00' },
+                            { icon: QrCode, title: t('home.fact_qr'), text: t('home.fact_qr_text') },
+                            { icon: Languages, title: t('home.fact_lang'), text: 'English · Oromoo · አማርኛ' },
                         ].map(({ icon: Icon, title, text }) => (
                             <li key={title} className="rounded-2xl bg-white/5 border border-white/10 p-3 lg:p-4 lg:flex lg:items-center lg:gap-4">
                                 <Icon className="mx-auto lg:mx-0 text-[#E89315]" size={22} />
@@ -145,12 +145,12 @@ const Home = () => {
                                     key={cat.id}
                                     onClick={() => handleCategorySelect(cat.id)}
                                     aria-pressed={active}
-                                    className={`flex-shrink-0 w-28 h-32 rounded-xl flex flex-col items-center justify-start p-2 gap-2 snap-start border-2 transition-colors ${active
+                                    className={`flex-shrink-0 w-32 min-h-32 rounded-xl flex flex-col items-center justify-start p-2 gap-2 snap-start border-2 transition-colors ${active
                                         ? 'bg-white border-[#E89315] shadow-[0_8px_25px_-5px_rgba(232,147,21,0.18)]'
                                         : 'bg-white border-transparent shadow-sm hover:border-[#E89315]/25'
                                         }`}
                                 >
-                                    <div className="w-full h-20 rounded-lg overflow-hidden flex-shrink-0">
+                                    <div className="w-full h-16 rounded-lg overflow-hidden flex-shrink-0">
                                         {cat.image ? (
                                             <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
                                         ) : (
@@ -159,7 +159,7 @@ const Home = () => {
                                             </div>
                                         )}
                                     </div>
-                                    <span className={`w-full px-1 text-[10px] font-black uppercase tracking-wider text-center leading-tight line-clamp-2 ${active ? 'text-[#E89315]' : 'text-gray-500'}`}>
+                                    <span className={`w-full px-1 text-[10px] font-black uppercase tracking-wide text-center leading-snug line-clamp-3 ${active ? 'text-[#E89315]' : 'text-gray-500'}`}>
                                         {getLocalizedValue(cat, 'name')}
                                     </span>
                                 </button>
@@ -232,7 +232,7 @@ const Home = () => {
                                     </span>
                                 </div>
                                 <p className="text-gray-500 text-xs sm:text-sm line-clamp-2">
-                                    {getLocalizedValue(item, 'description') || t('home.no_desc', { defaultValue: 'No description available.' })}
+                                    {getLocalizedValue(item, 'description') || t('home.no_desc')}
                                 </p>
                             </div>
 
@@ -243,14 +243,14 @@ const Home = () => {
                                     onClick={() => handleAddToCart(item)}
                                     className="flex-1 rounded-full bg-[#E89315] py-1.5 text-xs sm:text-sm font-black text-white hover:bg-[#d68000] transition-colors text-center"
                                 >
-                                    {t('home.add_to_cart', { defaultValue: 'Add to cart' })}
+                                    {t('home.add_to_cart')}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => setSelectedItem(item)}
                                     className="rounded-full border border-[#E89315]/40 px-4 py-1.5 text-xs sm:text-sm font-black text-[#E89315] hover:bg-[#fff7eb] transition-colors text-center"
                                 >
-                                    {t('home.view', { defaultValue: 'View' })}
+                                    {t('home.view')}
                                 </button>
                             </div>
                         </div>

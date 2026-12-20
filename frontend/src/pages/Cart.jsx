@@ -10,9 +10,9 @@ import { getCategoryVisual } from '../menuVisuals';
 
 const MAX_ITEMS = 20;
 const PAYMENT_METHODS = [
-    { id: 'pay_at_counter', label: 'Pay at counter', hint: 'Cash or card when you leave', icon: Banknote },
-    { id: 'telebirr', label: 'Telebirr', hint: 'Pay now on your phone', icon: Wallet },
-    { id: 'cbe_birr', label: 'CBE Birr', hint: 'Pay now on your phone', icon: Wallet },
+    { id: 'pay_at_counter', labelKey: 'cart.pay_counter', hintKey: 'cart.pay_counter_hint', icon: Banknote },
+    { id: 'telebirr', label: 'Telebirr', hintKey: 'cart.pay_phone_hint', icon: Wallet },
+    { id: 'cbe_birr', label: 'CBE Birr', hintKey: 'cart.pay_phone_hint', icon: Wallet },
 ];
 
 const formatEtb = (value) => `${Number(value).toFixed(0)} ETB`;
@@ -36,11 +36,11 @@ const Cart = () => {
     const handleSubmitOrder = async (event) => {
         event.preventDefault();
         if (!tableNumber.trim()) {
-            showNotification(t('cart.table_required', { defaultValue: 'Please enter your table number.' }), 'error');
+            showNotification(t('cart.table_required'), 'error');
             return;
         }
         if (cartItemCount > MAX_ITEMS) {
-            showNotification(`Maximum of ${MAX_ITEMS} items per order.`, 'error');
+            showNotification(t('cart.max_items', { max: MAX_ITEMS }), 'error');
             return;
         }
 
@@ -61,7 +61,7 @@ const Cart = () => {
         } catch (error) {
             console.error('Error creating order:', error);
             showNotification(
-                error.response?.data?.error || t('cart.order_error', { defaultValue: 'We could not place your order. Please try again.' }),
+                error.response?.data?.error || t('cart.order_error'),
                 'error',
             );
         } finally {
@@ -90,9 +90,9 @@ const Cart = () => {
         <div className="min-h-screen pt-24 pb-24 px-4">
             <div className="mx-auto max-w-5xl">
                 <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-[#E89315]">
-                    <ArrowLeft size={16} /> {t('cart.back_to_menu', { defaultValue: 'Back to menu' })}
+                    <ArrowLeft size={16} /> {t('cart.back_to_menu')}
                 </Link>
-                <h1 className="mt-3 text-3xl sm:text-4xl">{t('cart.your_order', { defaultValue: 'Your order' })}</h1>
+                <h1 className="mt-3 text-3xl sm:text-4xl">{t('cart.your_order')}</h1>
 
                 <form onSubmit={handleSubmitOrder} className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
                     {/* Items */}
@@ -112,7 +112,7 @@ const Cart = () => {
                                     </div>
                                     <div className="min-w-0 flex-1">
                                         <p className="font-black text-gray-900 truncate">{localized(item, 'name')}</p>
-                                        <p className="text-sm text-gray-500">{formatEtb(item.price)} each</p>
+                                        <p className="text-sm text-gray-500">{t('cart.each', { price: formatEtb(item.price) })}</p>
                                     </div>
                                     <div className="flex items-center rounded-full border border-gray-200">
                                         <button type="button" onClick={() => updateQuantity(item.id, item.quantity - 1)} className="p-2 text-gray-500 hover:text-[#E89315]" aria-label={`One less ${item.name}`}>
@@ -136,30 +136,30 @@ const Cart = () => {
                     <section className="rounded-2xl bg-white border border-gray-100 shadow-sm p-5 space-y-5 lg:sticky lg:top-24">
                         <label className="block">
                             <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
-                                {t('cart.table_label', { defaultValue: 'Table number' })}
+                                {t('cart.table_label')}
                             </span>
                             <input
                                 value={tableNumber}
                                 onChange={(e) => setTableNumber(e.target.value)}
                                 inputMode="numeric"
                                 maxLength={10}
-                                placeholder="e.g. 7"
+                                placeholder={t('cart.table_example')}
                                 className="mt-2 w-full rounded-xl border-2 border-gray-100 bg-gray-50 px-4 py-3 text-lg font-black outline-none focus:border-[#E89315] focus:bg-white"
                             />
                         </label>
 
                         <fieldset>
                             <legend className="text-xs font-bold uppercase tracking-widest text-gray-400">
-                                {t('cart.payment_label', { defaultValue: 'Payment' })}
+                                {t('cart.payment_label')}
                             </legend>
                             <div className="mt-2 space-y-2">
-                                {PAYMENT_METHODS.map(({ id, label, hint, icon: Icon }) => (
+                                {PAYMENT_METHODS.map(({ id, label, labelKey, hintKey, icon: Icon }) => (
                                     <label key={id} className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition-colors ${paymentMethod === id ? 'border-[#E89315] bg-[#FFF8EC]' : 'border-gray-100 hover:border-gray-200'}`}>
                                         <input type="radio" name="payment" value={id} checked={paymentMethod === id} onChange={() => setPaymentMethod(id)} className="sr-only" />
                                         <Icon size={18} className={paymentMethod === id ? 'text-[#E89315]' : 'text-gray-400'} />
                                         <span className="flex-1">
-                                            <span className="block text-sm font-black text-gray-900">{label}</span>
-                                            <span className="block text-xs text-gray-500">{hint}</span>
+                                            <span className="block text-sm font-black text-gray-900">{labelKey ? t(labelKey) : label}</span>
+                                            <span className="block text-xs text-gray-500">{t(hintKey)}</span>
                                         </span>
                                     </label>
                                 ))}
@@ -167,14 +167,13 @@ const Cart = () => {
                         </fieldset>
 
                         <div className="flex items-baseline justify-between border-t border-gray-100 pt-4">
-                            <span className="text-sm font-bold text-gray-500">Total · {cartItemCount} item{cartItemCount === 1 ? '' : 's'}</span>
+                            <span className="text-sm font-bold text-gray-500">{t('cart.total_items', { count: cartItemCount })}</span>
                             <span className="text-2xl font-black text-gray-900">{formatEtb(cartTotal)}</span>
                         </div>
 
                         {demoMode && (
                             <p className="rounded-xl bg-amber-50 border border-amber-100 px-4 py-3 text-xs font-semibold text-amber-800">
-                                Demo: your order appears on the demo manager dashboard (Live orders), not in a real café.
-                                Online payment is switched off, so phone payments fall back to paying at the counter.
+                                {t('cart.demo_note')}
                             </p>
                         )}
 
@@ -184,7 +183,7 @@ const Cart = () => {
                             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#E89315] py-4 text-sm font-black text-white shadow-[0_12px_30px_rgba(232,147,21,0.35)] hover:bg-[#d68000] disabled:opacity-60"
                         >
                             {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : null}
-                            {isSubmitting ? 'Placing order…' : `Place order · ${formatEtb(cartTotal)}`}
+                            {isSubmitting ? t('cart.placing') : t('cart.place_order', { total: formatEtb(cartTotal) })}
                         </button>
                     </section>
                 </form>

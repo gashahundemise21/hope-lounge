@@ -7,10 +7,12 @@ from .models import CaramboleRate, CaramboleSessionOrder, CaramboleTable, Order,
 # ==========================================
 class OrderItemSerializer(serializers.ModelSerializer):
     item_name = serializers.ReadOnlyField(source='item.name')
+    item_name_am = serializers.ReadOnlyField(source='item.name_am')
+    item_name_om = serializers.ReadOnlyField(source='item.name_om')
 
     class Meta:
         model = OrderItem
-        fields = ['id', 'item', 'item_name', 'quantity', 'price']
+        fields = ['id', 'item', 'item_name', 'item_name_am', 'item_name_om', 'quantity', 'price']
 
 class OrderSerializer(serializers.ModelSerializer):
     items = OrderItemSerializer(many=True, read_only=True)

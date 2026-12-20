@@ -6,23 +6,25 @@ import api from '../api';
 
 const POLL_MS = 8000;
 const STEPS = [
-    { status: 'pending', label: 'Received', hint: 'The café has your order.', icon: ClipboardList },
-    { status: 'confirmed', label: 'Preparing', hint: 'The kitchen is on it.', icon: ChefHat },
-    { status: 'ready', label: 'Ready', hint: 'Your order is on its way to your table.', icon: Utensils },
-    { status: 'completed', label: 'Served', hint: 'Enjoy! Thank you for visiting.', icon: Check },
+    { status: 'pending', icon: ClipboardList },
+    { status: 'confirmed', icon: ChefHat },
+    { status: 'ready', icon: Utensils },
+    { status: 'completed', icon: Check },
 ];
 
-const formatPayment = (method) =>
-    ({ pay_at_counter: 'Pay at counter', telebirr: 'Telebirr', cbe_birr: 'CBE Birr', awash_bank: 'Awash Bank', boa: 'Bank of Abyssinia' }[method] || method);
+const PAYMENT_NAMES = { telebirr: 'Telebirr', cbe_birr: 'CBE Birr', awash_bank: 'Awash Bank', boa: 'Bank of Abyssinia' };
 
 const OrderStatus = () => {
     const { uuid } = useParams();
     const [searchParams] = useSearchParams();
     const reference = searchParams.get('reference'); // set when returning from Chapa checkout
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const lineName = (line) => line[`item_name_${i18n.language}`] || line.item_name;
     const [order, setOrder] = useState(null);
     const [orderUuid, setOrderUuid] = useState(uuid || null);
     const [loading, setLoading] = useState(true);
+    const formatPayment = (method) =>
+        method === 'pay_at_counter' ? t('cart.pay_counter') : PAYMENT_NAMES[method] || method;
 
     // Coming back from online payment: confirm it with the server first.
     useEffect(() => {
@@ -68,9 +70,9 @@ const OrderStatus = () => {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen gap-6 px-6 text-center">
                 <XCircle className="text-red-500" size={56} />
-                <h2 className="text-2xl">{t('order.not_found', { defaultValue: 'Order not found' })}</h2>
+                <h2 className="text-2xl">{t('order.not_found')}</h2>
                 <Link to="/" className="text-brand font-bold hover:underline">
-                    {t('cart.back_to_menu', { defaultValue: 'Back to menu' })}
+                    {t('cart.back_to_menu')}
                 </Link>
             </div>
         );
@@ -84,22 +86,22 @@ const OrderStatus = () => {
         <div className="min-h-screen pt-24 pb-24 px-4">
             <div className="max-w-xl mx-auto">
                 <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-brand mb-6">
-                    <ArrowLeft size={16} /> {t('cart.back_to_menu', { defaultValue: 'Back to menu' })}
+                    <ArrowLeft size={16} /> {t('cart.back_to_menu')}
                 </Link>
 
                 <section className="rounded-2xl bg-white border border-black/5 shadow-sm p-6 sm:p-8">
                     <p className="text-xs font-bold uppercase tracking-widest text-gray-400">
-                        Order #{String(order.id).padStart(4, '0')} · Table {order.table_number}
+                        {t('order.heading', { number: String(order.id).padStart(4, '0'), table: order.table_number })}
                     </p>
                     <h1 className="mt-2 text-3xl">
-                        {cancelled ? 'Order cancelled' : current.label}
+                        {cancelled ? t('order.cancelled') : t(`order.step_${current.status}`)}
                     </h1>
                     <p className="mt-1 text-gray-500">
-                        {cancelled ? 'Please speak to a member of staff.' : current.hint}
+                        {cancelled ? t('order.cancelled_hint') : t(`order.hint_${current.status}`)}
                     </p>
 
                     {!cancelled && (
-                        <ol className="mt-8 grid grid-cols-4 gap-2" aria-label="Order progress">
+                        <ol className="mt-8 grid grid-cols-4 gap-2" aria-label={t('order.progress')}>
                             {STEPS.map((step, index) => {
                                 const done = index <= currentIndex;
                                 const Icon = step.icon;
@@ -108,7 +110,7 @@ const OrderStatus = () => {
                                         <span className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition-colors ${done ? 'bg-brand border-brand text-white' : 'border-gray-200 text-gray-300'}`}>
                                             <Icon size={20} />
                                         </span>
-                                        <span className={`text-xs font-bold ${done ? 'text-gray-900' : 'text-gray-400'}`}>{step.label}</span>
+                                        <span className={`text-xs font-bold ${done ? 'text-gray-900' : 'text-gray-400'}`}>{t(`order.step_${step.status}`)}</span>
                                     </li>
                                 );
                             })}
@@ -118,21 +120,21 @@ const OrderStatus = () => {
                     <div className="mt-8 border-t border-gray-100 pt-6 space-y-3">
                         {order.items?.map((line) => (
                             <div key={line.id} className="flex justify-between text-sm">
-                                <span className="text-gray-700">{line.quantity} × {line.item_name}</span>
+                                <span className="text-gray-700">{line.quantity} × {lineName(line)}</span>
                                 <span className="font-semibold">{(Number(line.price) * line.quantity).toFixed(2)} ETB</span>
                             </div>
                         ))}
                         <div className="flex justify-between border-t border-gray-100 pt-3 font-black">
-                            <span>Total</span>
+                            <span>{t('order.total')}</span>
                             <span className="text-brand">{Number(order.total_price).toFixed(2)} ETB</span>
                         </div>
                         <p className="text-xs text-gray-400">
-                            Payment: {formatPayment(order.payment_method)}
-                            {order.payment_status === 'success' ? ' · Paid' : ''}
+                            {t('order.payment', { method: formatPayment(order.payment_method) })}
+                            {order.payment_status === 'success' ? ` · ${t('order.paid')}` : ''}
                         </p>
                     </div>
                 </section>
-                <p className="mt-4 text-center text-xs text-gray-400">This page updates automatically.</p>
+                <p className="mt-4 text-center text-xs text-gray-400">{t('order.auto_update')}</p>
             </div>
         </div>
     );
