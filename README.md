@@ -42,9 +42,9 @@ prices, and table QR codes.
 | --- | --- |
 | Frontend | React 19, Vite, Tailwind CSS 4, React Router, i18next, Framer Motion, Recharts |
 | Backend | Django 6, Django REST Framework, drf-spectacular (OpenAPI docs at `/api/docs/`) |
-| Data | PostgreSQL (Neon in production, SQLite for quick local runs) |
+| Data | PostgreSQL via `DATABASE_URL` (e.g. Neon); the public demo runs on SQLite and re-seeds itself on each start |
 | Integrations | Chapa payments, Cloudinary media storage, Kafka order events, Keycloak SSO (all optional) |
-| Hosting | Vercel (frontend), Render (API), Neon (database), Docker Compose for the full local stack |
+| Hosting | Vercel (frontend), Render (API), Docker Compose for the full local stack |
 
 ## Architecture
 
@@ -59,7 +59,7 @@ flowchart LR
     subgraph Render
       api[Django + DRF<br/>gunicorn]
     end
-    api --> db[(PostgreSQL<br/>Neon)]
+    api --> db[(SQLite demo DB<br/>or PostgreSQL)]
     api -. optional .-> chapa[Chapa payments]
     api -. optional .-> cloud[Cloudinary images]
     api -. optional .-> kafka[Kafka orders-topic]
@@ -125,10 +125,11 @@ cd frontend && npm test && npm run lint && npm run build
 
 ## Deploy your own
 
-1. **Database:** create a free Postgres database on [Neon](https://neon.tech) and copy its connection string.
-2. **API:** on [Render](https://render.com), choose *New → Blueprint* and select this repo
-   (it reads `render.yaml`). Set `DATABASE_URL` to the Neon string and `FRONTEND_URL` to your Vercel URL.
-3. **Frontend:** on [Vercel](https://vercel.com), import the repo with **Root Directory** `frontend`.
+1. **API:** on [Render](https://render.com), choose *New → Blueprint* and select this repo
+   (it reads `render.yaml`). The demo works as is, with a SQLite database that is rebuilt on every start.
+   For persistent data, add a `DATABASE_URL` (for example a free [Neon](https://neon.tech) Postgres database)
+   in the service's environment settings, and set `FRONTEND_URL` if your Vercel URL is different.
+2. **Frontend:** on [Vercel](https://vercel.com), import the repo with **Root Directory** `frontend`.
    If your Render service URL differs from `hope-lounge-api.onrender.com`, update `frontend/vercel.json`.
 
 Environment variables are documented in [`backend/.env.example`](backend/.env.example).

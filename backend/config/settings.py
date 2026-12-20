@@ -317,8 +317,20 @@ elif os.getenv('DB_HOST'):
             'PORT': os.getenv('DB_PORT', '5432'),
         }
     }
+elif RENDER and DEMO_MODE:
+    # Public demo without an external database: a SQLite file inside the container.
+    # start.sh migrates and re-seeds the demo on every start, so losing the file on a
+    # restart is expected. Set DATABASE_URL to switch to PostgreSQL (e.g. Neon).
+    logger.warning("No DATABASE_URL on Render: using a temporary SQLite database for the demo.")
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+            'OPTIONS': {'timeout': 20},
+        }
+    }
 elif RENDER:
-    # If we are on Render but no DATABASE_URL is found, fail with a clear message
+    # A real (non-demo) deployment on Render must use PostgreSQL.
     logger.error("CRITICAL: RENDER environment detected but NO DATABASE_URL or INTERNAL_DATABASE_URL found.")
     logger.error("Please ensure you have linked the database to this service or manually added DATABASE_URL to 'Environment' settings.")
     raise RuntimeError("Missing DATABASE_URL on Render deployment.")
