@@ -96,7 +96,7 @@ Session and CSRF cookies stay first-party and no cross-site cookie workarounds a
 cd backend
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env            # DEBUG=True, DEMO_MODE=True
+cp .env.example .env            # DEBUG=True, DEMO_MODE=True, DEMO_LOGIN=True
 python manage.py migrate
 python manage.py seed_demo      # sample menu, carambole tables, orders, demo account
 python manage.py runserver      # http://localhost:8000
