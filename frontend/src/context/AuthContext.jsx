@@ -9,11 +9,13 @@ export const AuthProvider = ({ children }) => {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
     const [demoMode, setDemoMode] = useState(false);
+    const [demoLoginEnabled, setDemoLoginEnabled] = useState(false);
 
     const fetchUser = async () => {
         try {
             const res = await api.get('core/me/');
             setDemoMode(Boolean(res.data.demo_mode));
+            setDemoLoginEnabled(Boolean(res.data.demo_login));
 
             if (res.data.authenticated === false) {
                 setIsAuthenticated(false);
@@ -94,6 +96,7 @@ export const AuthProvider = ({ children }) => {
         isLoading,
         error,
         demoMode,
+        demoLoginEnabled,
         isDemoUser: Boolean(user?.is_demo_user),
         login,
         demoLogin,

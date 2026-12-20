@@ -7,7 +7,7 @@ queue. Staff run everything from a dashboard: live orders, the menu, carambole s
 prices, and table QR codes.
 
 **Live demo:** https://hope-lounge.vercel.app
-&nbsp;·&nbsp; **Manager dashboard:** open the demo, choose *Manager dashboard → Try the demo dashboard*
+&nbsp;·&nbsp; The staff dashboard needs a staff login; the screenshots below show it.
 
 > The demo runs on free hosting. If nobody has visited for a while, the first request wakes
 > the server up and takes about 30 seconds; the page shows a notice while it does.
@@ -79,8 +79,8 @@ Session and CSRF cookies stay first-party and no cross-site cookie workarounds a
   cancellation and promotes the next player when a game ends. It is covered by unit and API tests.
 - **Payments are verified server-side.** Chapa callbacks are never trusted; the API re-checks
   each transaction with Chapa before marking an order paid.
-- **Safe public demo.** `core/middleware.py` lets the passwordless demo account use every
-  operational feature (order statuses, availability, carambole sessions) but blocks edits to
+- **Safe public demo.** With `DEMO_LOGIN=True` the login page offers a one-click, passwordless demo
+  account (off on the live site). `core/middleware.py` lets that account use every operational feature (order statuses, availability, carambole sessions) but blocks edits to
   public menu text, staff accounts, passwords and café settings, so visitors can't deface the site.
 - **Graceful optional services.** Kafka, Chapa, Cloudinary and Keycloak switch on only when
   configured, and an unreachable broker can never block a checkout.

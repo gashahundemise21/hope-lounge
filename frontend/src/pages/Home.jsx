@@ -107,11 +107,6 @@ const Home = () => {
                             <Link to="/playground" className="rounded-full border border-white/25 px-6 py-3 text-sm font-black text-white hover:bg-white/10 transition-colors">
                                 {t('home.cta_carambole')}
                             </Link>
-                            {demoMode && (
-                                <Link to="/login" className="rounded-full px-4 py-3 text-sm font-bold text-amber-200 hover:text-white transition-colors">
-                                    {t('home.manager_dashboard')}
-                                </Link>
-                            )}
                         </div>
                     </div>
                     <ul className="grid grid-cols-3 gap-3 text-center lg:grid-cols-1 lg:text-left">

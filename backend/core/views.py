@@ -81,7 +81,7 @@ def ensure_staff_profile(user):
 @decorators.api_view(['GET', 'PATCH'])
 @decorators.permission_classes([permissions.AllowAny])
 def me(request):
-    demo = {'demo_mode': settings.DEMO_MODE}
+    demo = {'demo_mode': settings.DEMO_MODE, 'demo_login': settings.DEMO_LOGIN}
     if not request.user.is_authenticated:
         return response.Response({'authenticated': False, **demo}, status=200)
 
@@ -137,9 +137,9 @@ class DemoLoginThrottle(AnonRateThrottle):
 @decorators.permission_classes([permissions.AllowAny])
 @decorators.throttle_classes([DemoLoginThrottle])
 def demo_login(request):
-    """One-click sign-in to the seeded demo account (only when DEMO_MODE is on)."""
-    if not settings.DEMO_MODE:
-        return response.Response({'detail': 'Demo mode is off.'}, status=404)
+    """One-click sign-in to the seeded demo account (only when DEMO_LOGIN is on)."""
+    if not settings.DEMO_LOGIN:
+        return response.Response({'detail': 'The demo login is turned off.'}, status=404)
     user = User.objects.filter(username=settings.DEMO_USERNAME, is_active=True).first()
     if not user:
         return response.Response({'detail': 'The demo account has not been seeded yet.'}, status=503)

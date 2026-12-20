@@ -33,7 +33,7 @@ class LoginRoleTests(APITestCase):
         self.assertFalse(self.client.get(reverse('me')).data['authenticated'])
 
 
-@override_settings(DEMO_MODE=True, DEMO_USERNAME='demo')
+@override_settings(DEMO_MODE=True, DEMO_LOGIN=True, DEMO_USERNAME='demo')
 class DemoModeTests(APITestCase):
     def setUp(self):
         call_command('seed_demo', verbosity=0)
@@ -79,7 +79,18 @@ class DemoModeTests(APITestCase):
         self.assertEqual(User.objects.filter(username='demo').count(), 1)
 
 
-@override_settings(DEMO_MODE=False)
+@override_settings(DEMO_MODE=True, DEMO_LOGIN=False, DEMO_USERNAME='demo')
+class DemoLoginOffTests(APITestCase):
+    def test_demo_login_is_unavailable_and_not_advertised(self):
+        call_command('seed_demo', verbosity=0)
+        self.assertEqual(self.client.post(reverse('demo-login')).status_code, 404)
+        me = self.client.get(reverse('me')).data
+        self.assertTrue(me['demo_mode'])
+        self.assertFalse(me['demo_login'])
+        self.assertFalse(me['authenticated'])
+
+
+@override_settings(DEMO_MODE=False, DEMO_LOGIN=False)
 class DemoModeOffTests(APITestCase):
     def test_demo_login_is_unavailable(self):
         self.assertEqual(self.client.post(reverse('demo-login')).status_code, 404)

@@ -6,7 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 const Login = () => {
     const { t, i18n } = useTranslation();
-    const { login, demoLogin, demoMode, isAuthenticated, isLoading, error } = useAuth();
+    const { login, demoLogin, demoLoginEnabled, isAuthenticated, isLoading, error } = useAuth();
     const navigate = useNavigate();
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -65,7 +65,7 @@ const Login = () => {
                     </p>
                 </div>
 
-                {demoMode && (
+                {demoLoginEnabled && (
                     <div className="w-full mb-8 rounded-2xl border border-[#E89315]/20 bg-[#FFF8EC] p-5 text-left">
                         <p className="flex items-center gap-2 text-sm font-black text-gray-900">
                             <Sparkles size={16} className="text-[#E89315]" /> Just looking around?
@@ -84,7 +84,7 @@ const Login = () => {
                     </div>
                 )}
 
-                <h2 className="text-xl font-black text-[#E89315] mb-8">{demoMode ? 'Staff login' : t('nav.login')}</h2>
+                <h2 className="text-xl font-black text-[#E89315] mb-8">{demoLoginEnabled ? 'Staff login' : t('nav.login')}</h2>
 
                 {/* Login Content */}
                 <form onSubmit={handleSubmit} className="w-full space-y-6">

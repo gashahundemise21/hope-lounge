@@ -53,6 +53,9 @@ KEYCLOAK_ENABLED = os.getenv('KEYCLOAK_ENABLED', 'False') == 'True'
 # Demo mode: seeds sample data and exposes a one-click "Try the demo" login.
 DEMO_MODE = os.getenv('DEMO_MODE', 'False') == 'True'
 DEMO_USERNAME = os.getenv('DEMO_USERNAME', 'demo')
+# One-click, passwordless sign-in to the demo dashboard from the login page.
+# Off by default, so the dashboard needs a real staff login even in demo mode.
+DEMO_LOGIN = DEMO_MODE and os.getenv('DEMO_LOGIN', 'False') == 'True'
 
 
 # Application definition
