@@ -5,6 +5,8 @@ services:
     name: hope-lounge-api
     runtime: python
     plan: free
+    # Same region as the Neon database (AWS us-east-1) to keep queries fast
+    region: virginia
     rootDir: backend
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: sh start.sh
@@ -20,11 +22,8 @@ services:
       # Neon Postgres connection string (postgresql://...?sslmode=require)
       - key: DATABASE_URL
         sync: false
-      # Public URL of the Vercel frontend, e.g. https://hope-lounge.vercel.app
+      # Public URL of the Vercel frontend
       - key: FRONTEND_URL
-        sync: false
-      # Optional: your own superuser for /admin/
-      - key: ADMIN_USERNAME
-        sync: false
-      - key: ADMIN_PASSWORD
-        sync: false
+        value: https://hope-lounge.vercel.app
+      # Optional: add ADMIN_USERNAME and ADMIN_PASSWORD in the Render dashboard
+      # to create your own superuser for /admin/.
